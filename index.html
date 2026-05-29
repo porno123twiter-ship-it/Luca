@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Fototeta?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 50px;
+            color: #333;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+            min-width: 120px;
+        }
+
+        .btn-yes:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+
+        .btn-no {
+            background-color: #f44336;
+            color: white;
+            min-width: 120px;
+            position: absolute;
+        }
+
+        .success-message {
+            display: none;
+            font-size: 32px;
+            color: #4CAF50;
+            margin-top: 30px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¿Fototeta?</h1>
+        <div class="buttons-container">
+            <button class="btn-yes" onclick="handleYes()">Sí</button>
+            <button class="btn-no" id="noButton" onmouseenter="moveButton()" ontouchstart="moveButton()">No</button>
+        </div>
+        <div class="success-message" id="successMessage">
+            ¡Qué buena respuesta! 😄
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const button = document.getElementById('noButton');
+            
+            // Generar posiciones aleatorias
+            const randomX = (Math.random() - 0.5) * 300;
+            const randomY = (Math.random() - 0.5) * 200;
+            
+            // Aplicar la transformación
+            button.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function handleYes() {
+            const container = document.querySelector('.buttons-container');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Ocultar botones
+            container.style.display = 'none';
+            
+            // Mostrar mensaje de éxito
+            successMessage.style.display = 'block';
+        }
+
+        // Evitar que el botón "No" se pueda presionar en dispositivos móviles
+        document.getElementById('noButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+    </script>
+</body>
+</html>
